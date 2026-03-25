@@ -1,0 +1,23 @@
+{
+  "project_name": "self-reflection-journal-v1",
+  "niche": "personal growth and self-improvement",
+  "book_type": "guided journal",
+  "audience": "adults interested in self-reflection and personal development",
+  "core_outcome": "help users build a consistent self-reflection habit, gain clarity, and improve emotional awareness",
+  "content_level": "medium",
+  "trim_size": "8.5x11",
+  "page_target": 100,
+  "interior_style": "minimal black and white pages with structured prompts and generous writing space",
+  "tone": "calm, supportive, thoughtful, non-judgmental",
+  "section_ideas": [
+    "introduction and how to use this journal",
+    "daily self-reflection prompts",
+    "gratitude practice",
+    "goal clarity and intention setting",
+    "emotional awareness check-ins",
+    "weekly reflection and reset"
+  ],
+  "ai_generated_text": true,
+  "ai_generated_images": false,
+  "human_review_required": true
+}
