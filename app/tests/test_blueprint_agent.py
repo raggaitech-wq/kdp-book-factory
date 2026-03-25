@@ -10,6 +10,11 @@ def load_sample_brief() -> BookBrief:
     return BookBrief.model_validate(json.loads(sample_path.read_text()))
 
 
+def load_adhd_brief() -> BookBrief:
+    sample_path = Path("data/samples/book_brief.adhd_planner_v1.json")
+    return BookBrief.model_validate(json.loads(sample_path.read_text()))
+
+
 def test_generate_blueprint_returns_expected_project_name_and_page_total() -> None:
     book_brief = load_sample_brief()
 
@@ -55,3 +60,15 @@ def test_generate_blueprint_contains_templates_and_generation_rules() -> None:
     assert blueprint.generation_rules["tone"] == book_brief.tone
     assert blueprint.generation_rules["trim_size"] == "8.5x11"
     assert "medical or therapeutic claims" in blueprint.generation_rules["avoid"]
+
+
+def test_generate_blueprint_supports_adhd_planner_profile() -> None:
+    book_brief = load_adhd_brief()
+
+    blueprint = generate_blueprint(book_brief)
+
+    assert blueprint.project_name == "adhd-daily-planner-v1"
+    assert blueprint.total_pages == 110
+    assert [section.page_count for section in blueprint.sections] == [4, 36, 14, 14, 14, 14, 14]
+    assert blueprint.page_templates[0].template_id == "planner_intro_page"
+    assert blueprint.generation_rules["profile_id"] == "adhd_planner"

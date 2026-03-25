@@ -18,6 +18,12 @@ def load_sample_brief() -> tuple[BookBrief, dict]:
     return BookBrief.model_validate(payload), payload
 
 
+def load_adhd_brief() -> tuple[BookBrief, dict]:
+    sample_path = Path("data/samples/book_brief.adhd_planner_v1.json")
+    payload = json.loads(sample_path.read_text())
+    return BookBrief.model_validate(payload), payload
+
+
 def test_run_book_pipeline_returns_expected_outputs() -> None:
     book_brief, _ = load_sample_brief()
     settings.EXPORT_BASE_PATH = "data/exports/test_orchestration"
@@ -80,3 +86,19 @@ def test_books_endpoints_return_generated_outputs() -> None:
     run_payload = run_response.json()
     assert run_payload["project_name"] == payload["project_name"]
     assert "export_dir" in run_payload
+
+
+def test_run_book_pipeline_supports_adhd_profile() -> None:
+    book_brief, payload = load_adhd_brief()
+    settings.EXPORT_BASE_PATH = "data/exports/test_orchestration_adhd"
+
+    result = run_book_pipeline(book_brief)
+
+    assert result["project_name"] == book_brief.project_name
+    assert result["blueprint"].total_pages == 110
+    assert len(result["pages"]) == 110
+    assert Path(result["export_dir"]).exists()
+
+    run_response = client.post("/books/run", json={"book_brief": payload})
+    assert run_response.status_code == 200
+    assert run_response.json()["project_name"] == payload["project_name"]

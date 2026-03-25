@@ -13,6 +13,11 @@ def load_sample_brief() -> tuple[BookBrief, Path]:
     return BookBrief.model_validate(json.loads(sample_path.read_text())), sample_path
 
 
+def load_adhd_brief() -> tuple[BookBrief, Path]:
+    sample_path = Path("data/samples/book_brief.adhd_planner_v1.json")
+    return BookBrief.model_validate(json.loads(sample_path.read_text())), sample_path
+
+
 def test_export_project_writes_expected_package(monkeypatch) -> None:
     book_brief, source_path = load_sample_brief()
     blueprint = generate_blueprint(book_brief)
@@ -84,3 +89,23 @@ def test_export_project_writes_listing_copy(monkeypatch) -> None:
     assert "Title: Self-Reflection Journal" in listing_copy
     assert "QA Score:" in listing_copy
     assert "Keywords:" in listing_copy
+
+
+def test_export_project_supports_adhd_profile(monkeypatch) -> None:
+    book_brief, source_path = load_adhd_brief()
+    blueprint = generate_blueprint(book_brief)
+    pages = generate_pages(book_brief, blueprint)[:4]
+    qa_report = run_qa(book_brief.project_name, blueprint, pages)
+
+    monkeypatch.setenv("EXPORT_BASE_PATH", "data/exports/test_exports_adhd")
+    from app.core.config import settings
+
+    settings.EXPORT_BASE_PATH = "data/exports/test_exports_adhd"
+
+    export_dir = export_project(book_brief, blueprint, pages, qa_report, source_path)
+    metadata = json.loads((export_dir / "metadata.json").read_text())
+    listing_copy = (export_dir / "listing_copy.txt").read_text()
+
+    assert metadata["title"] == "ADHD Daily Planner for Adults"
+    assert "ADHD Daily Planner for Adults" in listing_copy
+    assert (export_dir / source_path.name).exists()

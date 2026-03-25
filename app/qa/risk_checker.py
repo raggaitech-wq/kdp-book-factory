@@ -11,6 +11,10 @@ RISK_TERMS = [
     "treatment",
     "cure",
     "guarantee",
+    "medical advice",
+    "clinical",
+    "prescription",
+    "medication",
 ]
 
 

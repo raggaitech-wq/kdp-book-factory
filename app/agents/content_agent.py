@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from app.book_profiles import get_book_profile
 from app.core.schemas import Blueprint, BookBrief, ContentBlock, PageSpec
 from app.data.prompt_families import PROMPT_FAMILIES
 from app.data.template_specs import TEMPLATE_SPECS
@@ -10,13 +11,20 @@ def _build_template_lookup(blueprint: Blueprint) -> dict[str, object]:
 
 
 def _select_prompt(
-    template_id: str,
-    slot_name: str,
+    family_name: str,
     page_number: int,
     slot_index: int,
     used_prompts: set[str],
+    section_title: str,
 ) -> str:
-    prompt_options = PROMPT_FAMILIES[template_id][slot_name]
+    if family_name == "__section_title__":
+        return f"{section_title} {page_number}"
+    if family_name == "__blank_lines__":
+        return f"Use the writing lines below to capture notes, planning details, or next steps for page {page_number}."
+    if family_name == "__checkbox_group__":
+        return f"Use the checkbox area to track your routine support items for page {page_number}."
+
+    prompt_options = PROMPT_FAMILIES[family_name]
     base_index = (page_number + slot_index - 1) % len(prompt_options)
 
     for offset in range(len(prompt_options)):
@@ -31,6 +39,7 @@ def _select_prompt(
 
 
 def generate_pages(book_brief: BookBrief, blueprint: Blueprint) -> list[PageSpec]:
+    profile = get_book_profile(book_brief)
     template_lookup = _build_template_lookup(blueprint)
     used_prompts: set[str] = set()
     pages: list[PageSpec] = []
@@ -43,7 +52,8 @@ def generate_pages(book_brief: BookBrief, blueprint: Blueprint) -> list[PageSpec
             ]
             template = template_lookup[template_id]
             template_spec = TEMPLATE_SPECS[template_id]
-            slot_order = template_spec["slot_order"]
+            family_map = profile.prompt_family_map[template_id]
+            slot_order = list(template_spec["slot_order"])
             block_type = str(template_spec["block_type"])
 
             blocks = [
@@ -51,11 +61,11 @@ def generate_pages(book_brief: BookBrief, blueprint: Blueprint) -> list[PageSpec
                     block_id=f"page-{page_number}-block-{slot_index + 1}",
                     block_type=block_type,
                     text=_select_prompt(
-                        template_id=template_id,
-                        slot_name=slot_name,
+                        family_name=family_map[slot_name],
                         page_number=page_number,
                         slot_index=slot_index + 1,
                         used_prompts=used_prompts,
+                        section_title=section.title,
                     ),
                     prompt_label=slot_name,
                 )

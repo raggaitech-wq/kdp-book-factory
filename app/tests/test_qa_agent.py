@@ -12,6 +12,11 @@ def load_sample_brief() -> BookBrief:
     return BookBrief.model_validate(json.loads(sample_path.read_text()))
 
 
+def load_adhd_brief() -> BookBrief:
+    sample_path = Path("data/samples/book_brief.adhd_planner_v1.json")
+    return BookBrief.model_validate(json.loads(sample_path.read_text()))
+
+
 def test_run_qa_passes_for_generated_sample_content() -> None:
     book_brief = load_sample_brief()
     blueprint = generate_blueprint(book_brief)
@@ -56,3 +61,19 @@ def test_run_qa_fails_when_structure_is_broken() -> None:
     assert report.score < 100
     structure_check = next(check for check in report.checks if check.check_name == "structure")
     assert structure_check.passed is False
+
+
+def test_run_qa_flags_adhd_specific_risk_and_filler_language() -> None:
+    book_brief = load_adhd_brief()
+    blueprint = generate_blueprint(book_brief)
+    pages = generate_pages(book_brief, blueprint)
+
+    pages[0].blocks[1].text = "This planner can diagnose ADHD and cure distraction."
+    pages[0].blocks[2].text = "Just try harder and be more productive."
+
+    report = run_qa(book_brief.project_name, blueprint, pages)
+
+    assert report.score < 100
+    issue_messages = [issue.message for check in report.checks for issue in check.issues]
+    assert any("diagnose" in message or "cure" in message for message in issue_messages)
+    assert any("Low-value generic filler" in message for message in issue_messages)

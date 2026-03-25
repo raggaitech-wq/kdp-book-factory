@@ -25,7 +25,7 @@ def _draw_page_header(canvas: Canvas, page: PageSpec) -> float:
 
     canvas.setFillColor(TITLE_COLOR)
     canvas.setFont("Helvetica-Bold", 16)
-    title = page.section_title if page.page_number == 1 else f"Reflection Page {page.page_number}"
+    title = f"Page {page.page_number}"
     canvas.drawString(bounds["left"], current_y, title)
     current_y -= 28
 

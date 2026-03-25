@@ -142,11 +142,14 @@ class MetadataSpec(BaseModel):
     title: str = Field(..., min_length=1)
     subtitle: Optional[str] = None
     description: str = Field(..., min_length=1)
+    short_description: Optional[str] = None
+    long_description: Optional[str] = None
     keywords: List[str] = Field(default_factory=list)
     categories: List[str] = Field(default_factory=list)
+    category_suggestions: List[str] = Field(default_factory=list)
     author_name: str = Field(..., min_length=1)
 
-    @field_validator("keywords", "categories")
+    @field_validator("keywords", "categories", "category_suggestions")
     @classmethod
     def validate_string_lists(cls, value: List[str]) -> List[str]:
         cleaned = [item.strip() for item in value if item.strip()]

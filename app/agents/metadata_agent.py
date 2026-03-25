@@ -1,34 +1,21 @@
 from __future__ import annotations
 
+from app.book_profiles import get_book_profile
 from app.core.schemas import BookBrief, MetadataSpec
 
 
 def generate_metadata(book_brief: BookBrief) -> MetadataSpec:
-    title = "Self-Reflection Journal"
-    subtitle = "A guided journal for clarity, emotional awareness, and personal growth"
-    description = (
-        "A guided self-reflection journal with thoughtful prompts, writing space, and "
-        "weekly reset pages designed to help adults build a steady reflection habit."
-    )
-    keywords = [
-        "self-reflection journal",
-        "guided journal",
-        "personal growth",
-        "emotional awareness",
-        "weekly reflection",
-        "gratitude journal",
-        "mindfulness prompts",
-    ]
-    categories = [
-        "Self-Help / Journaling",
-        "Self-Help / Personal Growth / Success",
-    ]
+    profile = get_book_profile(book_brief)
+    defaults = profile.metadata_defaults
 
     return MetadataSpec(
-        title=title,
-        subtitle=subtitle,
-        description=description,
-        keywords=keywords,
-        categories=categories,
-        author_name="KDP Book Factory",
+        title=str(defaults["title"]),
+        subtitle=str(defaults["subtitle"]),
+        description=str(defaults["long_description"]),
+        short_description=str(defaults["short_description"]),
+        long_description=str(defaults["long_description"]),
+        keywords=list(defaults["keywords"]),
+        categories=list(defaults["category_suggestions"]),
+        category_suggestions=list(defaults["category_suggestions"]),
+        author_name=str(defaults["author_name"]),
     )

@@ -1,0 +1,24 @@
+{
+  "project_name": "adhd-daily-planner-v1",
+  "niche": "adult adhd organization and focus",
+  "book_type": "guided planner",
+  "audience": "adults with adhd who want more structure and clarity",
+  "core_outcome": "help users organize tasks, reduce overwhelm, improve focus, and build better daily planning habits",
+  "content_level": "medium",
+  "trim_size": "8.5x11",
+  "page_target": 110,
+  "interior_style": "clean black and white pages with structured planning sections and writing space",
+  "tone": "supportive, practical, clear, encouraging",
+  "section_ideas": [
+    "how to use this planner",
+    "daily priority planning",
+    "brain dump pages",
+    "focus session planning",
+    "task breakdown pages",
+    "routine support pages",
+    "weekly review and reset"
+  ],
+  "ai_generated_text": true,
+  "ai_generated_images": false,
+  "human_review_required": true
+}
