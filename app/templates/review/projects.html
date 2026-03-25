@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Review Projects</title>
+</head>
+<body>
+  <h1>Review Projects</h1>
+  <ul>
+    {% for project in projects %}
+    <li>
+      <a href="/review/projects/{{ project.project_name }}">{{ project.title }}</a>
+      <span> | Score: {{ project.qa_score }} | Status: {{ project.qa_status }}</span>
+    </li>
+    {% else %}
+    <li>No exported projects found.</li>
+    {% endfor %}
+  </ul>
+</body>
+</html>

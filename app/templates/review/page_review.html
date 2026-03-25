@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Page {{ page_number }} Review</title>
+</head>
+<body>
+  <h1>Page {{ page_number }} Review</h1>
+  <p>Project: {{ project_name }}</p>
+  <p>Section: {{ page.section_title }}</p>
+  <p>Template: {{ page.template_id }}</p>
+
+  <h2>Prompt Blocks</h2>
+  <ol>
+    {% for block in page.blocks %}
+    <li>{{ block.prompt_label }}: {{ block.text }}</li>
+    {% endfor %}
+  </ol>
+
+  <p>
+    {% if previous_page %}<a href="/review/projects/{{ project_name }}/pages/{{ previous_page }}">Previous</a>{% endif %}
+    {% if next_page %}<a href="/review/projects/{{ project_name }}/pages/{{ next_page }}">Next</a>{% endif %}
+  </p>
+</body>
+</html>

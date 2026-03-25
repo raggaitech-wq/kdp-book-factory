@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>{{ metadata.title }}</title>
+</head>
+<body>
+  <h1>{{ metadata.title }}</h1>
+  <p>Project: {{ project_name }}</p>
+  <p>QA Score: {{ qa_report.score }} / 100</p>
+  <p>Status: {{ qa_report.overall_status }}</p>
+  <p>Total Pages: {{ page_count }}</p>
+
+  <h2>Review Links</h2>
+  <ul>
+    <li><a href="/review/projects/{{ project_name }}/pages/1">First Page Review</a></li>
+    <li><a href="/review/projects/{{ project_name }}/metadata">Metadata Editor</a></li>
+    <li><a href="/review/projects/{{ project_name }}/final-approval">Final Approval</a></li>
+  </ul>
+
+  <h2>Revision Targets</h2>
+  <ul>
+    {% for target in qa_report.revision_targets %}
+    <li>Page {{ target.page_number }}: {{ target.reason }}</li>
+    {% else %}
+    <li>No revision targets.</li>
+    {% endfor %}
+  </ul>
+</body>
+</html>

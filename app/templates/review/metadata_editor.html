@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Metadata Editor</title>
+</head>
+<body>
+  <h1>Metadata Editor</h1>
+  <p>Project: {{ project_name }}</p>
+  <h2>Title</h2>
+  <p>{{ metadata.title }}</p>
+  <h2>Subtitle</h2>
+  <p>{{ metadata.subtitle }}</p>
+  <h2>Description</h2>
+  <p>{{ metadata.description }}</p>
+  <h2>Keywords</h2>
+  <p>{{ metadata.keywords | join(', ') }}</p>
+  <h2>Categories</h2>
+  <p>{{ metadata.categories | join(', ') }}</p>
+</body>
+</html>

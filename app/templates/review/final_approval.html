@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Final Approval</title>
+</head>
+<body>
+  <h1>Final Approval</h1>
+  <p>Project: {{ project_name }}</p>
+  <p>Title: {{ metadata.title }}</p>
+  <p>QA Score: {{ qa_report.score }}/100</p>
+  <p>QA Status: {{ qa_report.overall_status }}</p>
+  <p>Page Count: {{ page_count }}</p>
+
+  <h2>Disclosure</h2>
+  <p>{{ disclosure.disclosure_summary }}</p>
+
+  <h2>Rights Checklist</h2>
+  <ul>
+    {% for item in rights_checklist["items"] %}
+    <li>{{ item.item }} - {{ item.status }}</li>
+    {% endfor %}
+  </ul>
+</body>
+</html>
