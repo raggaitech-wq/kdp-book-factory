@@ -5,8 +5,11 @@ import shutil
 from pathlib import Path
 
 from app.agents.metadata_agent import generate_metadata
+from app.book_profiles import get_book_profile
 from app.core.config import settings
 from app.core.schemas import Blueprint, BookBrief, PageSpec, QAReport
+from app.renderers.cover_renderer import build_kdp_cover_spec, render_cover_pdf
+from app.renderers.layout_utils import build_kdp_interior_spec
 from app.renderers.pdf_renderer import render_pdf
 from app.services.disclosure import build_disclosure
 from app.services.rights_checklist import build_rights_checklist
@@ -47,11 +50,26 @@ def export_project(
     export_dir = Path(settings.EXPORT_BASE_PATH) / book_brief.project_name
     export_dir.mkdir(parents=True, exist_ok=True)
 
+    profile = get_book_profile(book_brief)
     metadata = generate_metadata(book_brief)
     disclosure = build_disclosure(book_brief)
     rights_checklist = build_rights_checklist(book_brief)
+    cover_spec = build_kdp_cover_spec(book_brief, max(len(pages), book_brief.page_target))
+    interior_spec = build_kdp_interior_spec(len(pages))
 
     interior_pdf_path = render_pdf(pages, export_dir / "interior.pdf")
+    cover_output_path = export_dir / "cover_full.pdf"
+    approved_cover_path = Path(profile.approved_cover_asset) if profile.approved_cover_asset else None
+    if approved_cover_path is not None and approved_cover_path.exists():
+        shutil.copyfile(approved_cover_path, cover_output_path)
+        cover_pdf_path = cover_output_path
+    else:
+        cover_pdf_path = render_cover_pdf(
+            book_brief=book_brief,
+            metadata=metadata,
+            output_path=cover_output_path,
+            page_count=cover_spec.page_count,
+        )
 
     metadata_path = export_dir / "metadata.json"
     qa_report_path = export_dir / "qa_report.json"
@@ -66,6 +84,8 @@ def export_project(
     _write_json(qa_report_path, qa_report.model_dump())
     _write_json(disclosure_path, disclosure)
     _write_json(rights_checklist_path, rights_checklist)
+    _write_json(export_dir / "kdp_upload_notes.json", cover_spec.__dict__)
+    _write_json(export_dir / "kdp_interior_notes.json", interior_spec.__dict__)
     _write_json(blueprint_path, blueprint.model_dump())
     _write_json(
         pages_path,
@@ -90,5 +110,7 @@ def export_project(
 
     if not interior_pdf_path.exists():
         raise ValueError("interior PDF was not created")
+    if not cover_pdf_path.exists():
+        raise ValueError("cover PDF was not created")
 
     return export_dir

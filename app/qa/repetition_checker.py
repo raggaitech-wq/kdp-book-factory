@@ -11,6 +11,8 @@ def run_repetition_check(pages: list[PageSpec]) -> QACheckResult:
 
     for page in pages:
         for block in page.blocks:
+            if block.prompt_label == "title":
+                continue
             seen_by_text[block.text].append(page.page_number)
 
     for text, page_numbers in seen_by_text.items():

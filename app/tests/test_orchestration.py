@@ -24,6 +24,18 @@ def load_adhd_brief() -> tuple[BookBrief, dict]:
     return BookBrief.model_validate(payload), payload
 
 
+def load_declutter_brief() -> tuple[BookBrief, dict]:
+    sample_path = Path("data/samples/book_brief.dopamine_declutter_v1.json")
+    payload = json.loads(sample_path.read_text())
+    return BookBrief.model_validate(payload), payload
+
+
+def load_adhd_declutter_brief() -> tuple[BookBrief, dict]:
+    sample_path = Path("data/samples/book_brief.adhd_decluttering_mastery_v1.json")
+    payload = json.loads(sample_path.read_text())
+    return BookBrief.model_validate(payload), payload
+
+
 def test_run_book_pipeline_returns_expected_outputs() -> None:
     book_brief, _ = load_sample_brief()
     settings.EXPORT_BASE_PATH = "data/exports/test_orchestration"
@@ -97,6 +109,38 @@ def test_run_book_pipeline_supports_adhd_profile() -> None:
     assert result["project_name"] == book_brief.project_name
     assert result["blueprint"].total_pages == 110
     assert len(result["pages"]) == 110
+    assert Path(result["export_dir"]).exists()
+
+    run_response = client.post("/books/run", json={"book_brief": payload})
+    assert run_response.status_code == 200
+    assert run_response.json()["project_name"] == payload["project_name"]
+
+
+def test_run_book_pipeline_supports_dopamine_declutter_profile() -> None:
+    book_brief, payload = load_declutter_brief()
+    settings.EXPORT_BASE_PATH = "data/exports/test_orchestration_declutter"
+
+    result = run_book_pipeline(book_brief)
+
+    assert result["project_name"] == book_brief.project_name
+    assert result["blueprint"].total_pages == 100
+    assert len(result["pages"]) == 100
+    assert Path(result["export_dir"]).exists()
+
+    run_response = client.post("/books/run", json={"book_brief": payload})
+    assert run_response.status_code == 200
+    assert run_response.json()["project_name"] == payload["project_name"]
+
+
+def test_run_book_pipeline_supports_adhd_decluttering_mastery_profile() -> None:
+    book_brief, payload = load_adhd_declutter_brief()
+    settings.EXPORT_BASE_PATH = "data/exports/test_orchestration_adhd_declutter"
+
+    result = run_book_pipeline(book_brief)
+
+    assert result["project_name"] == book_brief.project_name
+    assert result["blueprint"].total_pages == 100
+    assert len(result["pages"]) == 100
     assert Path(result["export_dir"]).exists()
 
     run_response = client.post("/books/run", json={"book_brief": payload})

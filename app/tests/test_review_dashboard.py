@@ -41,7 +41,7 @@ def test_review_service_loads_project_views() -> None:
     final_approval = get_final_approval(project_name)
 
     assert page_review["page"]["page_number"] == 1
-    assert metadata_review["metadata"]["title"] == "Self-Reflection Journal"
+    assert metadata_review["metadata"]["title"] == "Self-Reflection Journal for Adults"
     assert final_approval["qa_report"]["score"] == 100
 
 

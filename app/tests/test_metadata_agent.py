@@ -15,7 +15,7 @@ def test_generate_metadata_for_self_reflection_journal() -> None:
 
     metadata = generate_metadata(book_brief)
 
-    assert metadata.title == "Self-Reflection Journal"
+    assert metadata.title == "Self-Reflection Journal for Adults"
     assert len(metadata.keywords) == 7
     assert metadata.long_description is not None
 
@@ -29,3 +29,25 @@ def test_generate_metadata_for_adhd_planner() -> None:
     assert "medical claims" not in metadata.description.lower()
     assert len(metadata.keywords) == 7
     assert metadata.category_suggestions
+
+
+def test_generate_metadata_for_dopamine_declutter() -> None:
+    book_brief = load_sample_brief("data/samples/book_brief.dopamine_declutter_v1.json")
+
+    metadata = generate_metadata(book_brief)
+
+    assert metadata.title == "Dopamine Declutter"
+    assert metadata.subtitle == "The Simple System to Reset Your Mind and Home"
+    assert metadata.author_name == "NN Raggai"
+    assert len(metadata.keywords) == 7
+
+
+def test_generate_metadata_for_adhd_decluttering_mastery() -> None:
+    book_brief = load_sample_brief("data/samples/book_brief.adhd_decluttering_mastery_v1.json")
+
+    metadata = generate_metadata(book_brief)
+
+    assert metadata.title == "ADHD Decluttering Mastery"
+    assert "cure" not in metadata.description.lower()
+    assert metadata.author_name == "NN Raggai"
+    assert len(metadata.keywords) == 7

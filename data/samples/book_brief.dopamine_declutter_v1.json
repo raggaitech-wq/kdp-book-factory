@@ -1,0 +1,24 @@
+{
+  "project_name": "dopamine-declutter-v1",
+  "niche": "mental clarity and home decluttering",
+  "book_type": "guided workbook",
+  "audience": "people who feel overwhelmed, mentally cluttered, stressed, and want a fresh start",
+  "core_outcome": "help readers reduce mental clutter, simplify their space, and build calmer routines that are easier to maintain",
+  "content_level": "medium",
+  "trim_size": "8.5x11",
+  "page_target": 100,
+  "interior_style": "clean black and white workbook pages with structured prompts and generous writing space",
+  "tone": "clear, calming, practical, encouraging",
+  "section_ideas": [
+    "reset and orientation",
+    "mental noise audit",
+    "quick space resets",
+    "room by room clarity",
+    "habit declutter",
+    "weekly reset and maintenance",
+    "fresh start reflection"
+  ],
+  "ai_generated_text": true,
+  "ai_generated_images": false,
+  "human_review_required": true
+}

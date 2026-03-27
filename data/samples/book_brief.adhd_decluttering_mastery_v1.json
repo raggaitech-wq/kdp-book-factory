@@ -1,0 +1,23 @@
+{
+  "project_name": "adhd-decluttering-mastery-v1",
+  "niche": "adhd friendly home decluttering and organization",
+  "book_type": "guided home organization book",
+  "audience": "adults with adhd who feel overwhelmed by clutter and want practical systems that actually stick",
+  "core_outcome": "help adults with adhd reduce clutter, lower overwhelm, build workable room-by-room systems, and feel calmer and prouder of their space",
+  "content_level": "medium",
+  "trim_size": "8.5x11",
+  "page_target": 100,
+  "interior_style": "clean black and white interior with modern guidebook layouts, structured callouts, and practical room-by-room teaching",
+  "tone": "compassionate, practical, clear, encouraging, non-shaming",
+  "section_ideas": [
+    "why decluttering feels harder with adhd",
+    "micro steps and low energy starts",
+    "body doubling and motivation supports",
+    "room by room decluttering strategies",
+    "paper and digital clutter systems",
+    "reset rituals and maintenance"
+  ],
+  "ai_generated_text": true,
+  "ai_generated_images": false,
+  "human_review_required": true
+}

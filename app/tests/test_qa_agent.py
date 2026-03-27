@@ -17,6 +17,11 @@ def load_adhd_brief() -> BookBrief:
     return BookBrief.model_validate(json.loads(sample_path.read_text()))
 
 
+def load_adhd_declutter_brief() -> BookBrief:
+    sample_path = Path("data/samples/book_brief.adhd_decluttering_mastery_v1.json")
+    return BookBrief.model_validate(json.loads(sample_path.read_text()))
+
+
 def test_run_qa_passes_for_generated_sample_content() -> None:
     book_brief = load_sample_brief()
     blueprint = generate_blueprint(book_brief)
@@ -36,8 +41,8 @@ def test_run_qa_flags_duplicate_and_risky_content() -> None:
     blueprint = generate_blueprint(book_brief)
     pages = generate_pages(book_brief, blueprint)
 
-    pages[0].blocks[0].text = "You need therapy now."
-    pages[1].blocks[0].text = "You need therapy now."
+    pages[0].blocks[1].text = "You need therapy now."
+    pages[1].blocks[1].text = "You need therapy now."
 
     report = run_qa(book_brief.project_name, blueprint, pages)
 
@@ -77,3 +82,14 @@ def test_run_qa_flags_adhd_specific_risk_and_filler_language() -> None:
     issue_messages = [issue.message for check in report.checks for issue in check.issues]
     assert any("diagnose" in message or "cure" in message for message in issue_messages)
     assert any("Low-value generic filler" in message for message in issue_messages)
+
+
+def test_run_qa_passes_for_generated_adhd_decluttering_mastery() -> None:
+    book_brief = load_adhd_declutter_brief()
+    blueprint = generate_blueprint(book_brief)
+    pages = generate_pages(book_brief, blueprint)
+
+    report = run_qa(book_brief.project_name, blueprint, pages)
+
+    assert report.score == 100
+    assert report.overall_status == "passed"

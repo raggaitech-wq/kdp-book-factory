@@ -2,6 +2,8 @@ import json
 from pathlib import Path
 from uuid import uuid4
 
+from pypdf import PdfReader
+
 from app.agents.blueprint_agent import generate_blueprint
 from app.agents.content_agent import generate_pages
 from app.core.schemas import BookBrief
@@ -54,3 +56,20 @@ def test_render_pdf_writes_multiple_pages() -> None:
     pdf_bytes = output_path.read_bytes()
 
     assert pdf_bytes.count(b"/Type /Page") >= 2
+
+
+def test_render_pdf_uses_letter_trim_size() -> None:
+    book_brief = load_sample_brief()
+    blueprint = generate_blueprint(book_brief)
+    pages = generate_pages(book_brief, blueprint)[:1]
+
+    output_path = build_output_path("trim-size")
+    render_pdf(pages, output_path)
+
+    reader = PdfReader(str(output_path))
+    media_box = reader.pages[0].mediabox
+    width = round(float(media_box.width), 3)
+    height = round(float(media_box.height), 3)
+
+    assert width == 612.0
+    assert height == 792.0

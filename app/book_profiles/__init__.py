@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import Any
 
 from app.core.schemas import BookBrief
@@ -17,6 +17,8 @@ class BookProfile:
     metadata_defaults: dict[str, Any]
     qa_notes: list[str]
     generation_rules: dict[str, Any]
+    section_slot_prompt_families: dict[str, dict[str, str]] = field(default_factory=dict)
+    approved_cover_asset: str | None = None
 
     def matches(self, book_brief: BookBrief) -> bool:
         haystack = " ".join(
@@ -30,11 +32,15 @@ class BookProfile:
         return any(term in haystack for term in self.match_terms)
 
 
+from app.book_profiles.adhd_decluttering_mastery import ADHD_DECLUTTERING_MASTERY_PROFILE
 from app.book_profiles.adhd_planner import ADHD_PLANNER_PROFILE
+from app.book_profiles.dopamine_declutter import DOPAMINE_DECLUTTER_PROFILE
 from app.book_profiles.self_reflection_journal import SELF_REFLECTION_JOURNAL_PROFILE
 
 
 BOOK_PROFILES = [
+    ADHD_DECLUTTERING_MASTERY_PROFILE,
+    DOPAMINE_DECLUTTER_PROFILE,
     ADHD_PLANNER_PROFILE,
     SELF_REFLECTION_JOURNAL_PROFILE,
 ]

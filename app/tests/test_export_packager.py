@@ -33,11 +33,14 @@ def test_export_project_writes_expected_package(monkeypatch) -> None:
 
     expected_files = {
         "interior.pdf",
+        "cover_full.pdf",
         "metadata.json",
         "qa_report.json",
         "disclosure.json",
         "rights_checklist.json",
         "source_manifest.json",
+        "kdp_upload_notes.json",
+        "kdp_interior_notes.json",
         "listing_copy.txt",
         "book_brief.json",
         "blueprint.json",
@@ -65,11 +68,18 @@ def test_export_project_writes_valid_json_artifacts(monkeypatch) -> None:
     metadata = json.loads((export_dir / "metadata.json").read_text())
     report = json.loads((export_dir / "qa_report.json").read_text())
     manifest = json.loads((export_dir / "source_manifest.json").read_text())
+    upload_notes = json.loads((export_dir / "kdp_upload_notes.json").read_text())
+    interior_notes = json.loads((export_dir / "kdp_interior_notes.json").read_text())
 
-    assert metadata["title"] == "Self-Reflection Journal"
+    assert metadata["title"] == "Self-Reflection Journal for Adults"
     assert report["project_name"] == book_brief.project_name
     assert manifest["project_name"] == book_brief.project_name
     assert len(manifest["source_files"]) == 3
+    assert upload_notes["paper_type"] == "white"
+    assert upload_notes["interior_ink"] == "black_and_white"
+    assert interior_notes["trim_width_inches"] == 8.5
+    assert interior_notes["trim_height_inches"] == 11.0
+    assert interior_notes["margins_meet_kdp_minimums"] is True
 
 
 def test_export_project_writes_listing_copy(monkeypatch) -> None:
@@ -109,3 +119,24 @@ def test_export_project_supports_adhd_profile(monkeypatch) -> None:
     assert metadata["title"] == "ADHD Daily Planner for Adults"
     assert "ADHD Daily Planner for Adults" in listing_copy
     assert (export_dir / source_path.name).exists()
+
+
+def test_export_project_uses_approved_cover_asset_for_self_reflection(monkeypatch) -> None:
+    book_brief, source_path = load_sample_brief()
+    blueprint = generate_blueprint(book_brief)
+    pages = generate_pages(book_brief, blueprint)[:4]
+    qa_report = run_qa(book_brief.project_name, blueprint, pages)
+
+    approved_cover = Path("data/assets/covers/self_reflection_journal_cover_approved.pdf")
+    assert approved_cover.exists()
+
+    monkeypatch.setenv("EXPORT_BASE_PATH", "data/exports/test_exports_approved_cover")
+    from app.core.config import settings
+
+    settings.EXPORT_BASE_PATH = "data/exports/test_exports_approved_cover"
+
+    export_dir = export_project(book_brief, blueprint, pages, qa_report, source_path)
+    exported_cover = export_dir / "cover_full.pdf"
+
+    assert exported_cover.exists()
+    assert exported_cover.read_bytes() == approved_cover.read_bytes()
