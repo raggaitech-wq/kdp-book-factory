@@ -8,7 +8,7 @@ PROJECT_ROOT = Path(__file__).resolve().parents[2]
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
-from app.renderers.manuscript_pdf_renderer import render_manuscript_pdf
+from app.renderers.manuscript_pdf_renderer import ManuscriptExportSpec, render_manuscript_pdf
 
 
 def build_output_path(name: str) -> Path:
@@ -65,3 +65,43 @@ def test_render_manuscript_pdf_uses_six_by_nine_trim() -> None:
 
     assert width == 432.0
     assert height == 648.0
+
+
+def test_render_manuscript_pdf_supports_custom_planner_trim_with_bleed() -> None:
+    markdown = "\n".join(
+        [
+            "[TITLE_PAGE]",
+            "# Premium Planner",
+            "## Weekly reset",
+            "**Author Name**",
+            "[PAGEBREAK]",
+            "# Section",
+            "## Daily Focus",
+            "A short paragraph.",
+        ]
+    )
+
+    output_path = build_output_path("custom-planner-trim")
+    render_manuscript_pdf(
+        markdown,
+        output_path,
+        export_spec=ManuscriptExportSpec(
+            trim_width_inches=8.5,
+            trim_height_inches=11.0,
+            page_width_with_bleed_inches=8.625,
+            page_height_with_bleed_inches=11.25,
+            bleed_inches=0.125,
+            top_margin_inches=0.75,
+            bottom_margin_inches=0.75,
+            inside_margin_inches=0.875,
+            outside_margin_inches=0.5,
+        ),
+    )
+
+    reader = PdfReader(str(output_path))
+    media_box = reader.pages[0].mediabox
+    width = round(float(media_box.width), 3)
+    height = round(float(media_box.height), 3)
+
+    assert width == 621.0
+    assert height == 810.0

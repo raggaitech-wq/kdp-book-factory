@@ -168,7 +168,7 @@ Sometimes you absolutely cannot.
 
 That inconsistency can make you doubt yourself.
 
-You might think, "If I did it last week, why can’t I do it today?"
+You might think, "If I did it last week, why can't I do it today?"
 
 Because capacity changes.
 
@@ -178,7 +178,7 @@ You know the clothes need to be folded. You know the counter needs to be cleared
 
 Knowledge is not the issue.
 
-The issue is getting from "I know" to "I’m doing it now."
+The issue is getting from "I know" to "I'm doing it now."
 
 That gap is where ADHD shows up for a lot of people.
 
@@ -266,9 +266,9 @@ You may dismiss tiny steps because they feel too small to count.
 
 But small is exactly what gets you moving.
 
-If you say, "I’m going to declutter the whole kitchen," your brain may panic.
+If you say, "I'm going to declutter the whole kitchen," your brain may panic.
 
-If you say, "I’m going to throw away expired food from one shelf," that feels possible.
+If you say, "I'm going to throw away expired food from one shelf," that feels possible.
 
 Possible matters more than impressive.
 
@@ -569,7 +569,7 @@ Everything comes out. Piles take over the floor. Hours disappear. Energy crashes
 
 If that has happened to you, it makes sense that starting again would feel hard.
 
-So let’s make this easier.
+So let's make this easier.
 
 A room reset does not have to mean a full makeover.
 
@@ -757,7 +757,7 @@ Create one simple visible home for it.
 
 If your brain feels crowded, pick one thing to stop tracking manually.
 
-Use one basket for all outgoing items, keep medication in one consistent spot, put all paperwork in one tray, create one laundry zone, or choose tomorrow’s clothes tonight.
+Use one basket for all outgoing items, keep medication in one consistent spot, put all paperwork in one tray, create one laundry zone, or choose tomorrow's clothes tonight.
 
 ### Reset:
 
@@ -836,7 +836,7 @@ For many people, clutter is not only about stuff.
 
 It is also about what the stuff seems to say.
 
-You should have fixed this by now. You are behind. You are failing at basic life. Other people can do this. Why can’t you?
+You should have fixed this by now. You are behind. You are failing at basic life. Other people can do this. Why can't you?
 
 That voice can get loud.
 
